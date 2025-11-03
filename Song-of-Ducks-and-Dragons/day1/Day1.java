@@ -1,0 +1,28 @@
+package day1;
+import Template.Template;
+
+import java.io.IOException;
+import java.util.List;
+
+public class Day1 {
+
+    public static void main(String[] args) {
+        try {
+            String day = "day1";
+            List<String> inputLines = Template.readInputFile(day, "input.txt");
+
+            if (args.length > 0) {
+                inputLines = Template.readInputFile(day, "test.txt");
+                System.out.println(day + " of Everybody Codes 2025 - test input");
+            } else {
+                System.out.println(day + " of Everybody Codes 2025");
+            }
+
+            inputLines.forEach(System.out::println);
+
+        } catch (IOException e) {
+            System.out.println("Error reading input file: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}
